@@ -1,0 +1,33 @@
+from fastapi import APIRouter, Depends, HTTPException, status
+from typing import List
+from uuid import UUID
+
+from app.schemas.{{ entity_snake }} import {{ entity_pascal }}Create, {{ entity_pascal }}Response, {{ entity_pascal }}Update
+from app.services.{{ entity_snake }}_service import {{ entity_pascal }}Service
+
+router = APIRouter(prefix="/{{ entity_plural_snake }}", tags=["{{ entity_plural_title }}"])
+
+@router.post("", response_model={{ entity_pascal }}Response, status_code=status.HTTP_201_CREATED)
+async def create_{{ entity_snake }}(
+    payload: {{ entity_pascal }}Create,
+    service: {{ entity_pascal }}Service = Depends()
+):
+    return await service.create(payload)
+
+@router.get("", response_model=List[{{ entity_pascal }}Response])
+async def list_{{ entity_plural_snake }}(
+    skip: int = 0,
+    limit: int = 100,
+    service: {{ entity_pascal }}Service = Depends()
+):
+    return await service.get_all(skip=skip, limit=limit)
+
+@router.get("/{id}", response_model={{ entity_pascal }}Response)
+async def get_{{ entity_snake }}_by_id(
+    id: UUID,
+    service: {{ entity_pascal }}Service = Depends()
+):
+    entity = await service.get_by_id(id)
+    if not entity:
+        raise HTTPException(status_code=404, detail="{{ entity_pascal }} not found")
+    return entity

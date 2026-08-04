@@ -1,0 +1,17 @@
+from typing import List, Optional
+from uuid import UUID
+from app.schemas.{{ entity_snake }} import {{ entity_pascal }}Create, {{ entity_pascal }}Update
+from app.repositories.{{ entity_snake }}_repository import {{ entity_pascal }}Repository
+
+class {{ entity_pascal }}Service:
+    def __init__(self, repo: {{ entity_pascal }}Repository):
+        self.repo = repo
+
+    async def create(self, payload: {{ entity_pascal }}Create):
+        return await self.repo.create(payload)
+
+    async def get_by_id(self, id: UUID):
+        return await self.repo.get_by_id(id)
+
+    async def get_all(self, skip: int = 0, limit: int = 100):
+        return await self.repo.get_all(skip=skip, limit=limit)

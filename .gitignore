@@ -1,0 +1,19 @@
+# Virtual Environment
+.venv/
+env/
+venv/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Databases & Environment Variables
+*.db
+*.sqlite3
+.env
+
+# IDE local settings (optional, but keep .vscode/mcp.json tracked!)
+.vscode/*
+!.vscode/mcp.json
